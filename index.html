@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Script Reel Instagram - AIDA</title>
+  <meta name="description" content="Script Reel Instagram 30 detik, AIDA, untuk umur 25?40 yang ingin mulai berpenghasilan dari Instagram." />
+  <style>
+    :root {
+      --bg: #0f1221;
+      --card: #171a2b;
+      --text: #e7e9ee;
+      --muted: #a9afc7;
+      --accent: #6ee7b7;
+      --accent-strong: #34d399;
+      --border: #2a2f45;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 70% -10%, #1a1f3f 0%, var(--bg) 50%), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container {
+      width: 100%;
+      max-width: 860px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      backdrop-filter: blur(6px);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.2px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 4px 0 0 0;
+    }
+    .actions { display: flex; gap: 10px; }
+    button, .ghost {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #121526;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.05s ease, background 0.2s ease, border-color 0.2s ease;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    button:hover { background: #161a32; }
+    button.primary {
+      background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+      color: #07130e;
+      border: none;
+    }
+    button.primary:hover { filter: brightness(0.98); }
+    .ghost { background: transparent; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      color: #0a1a15;
+      background: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-right: 8px;
+    }
+    .line {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #12162a;
+      color: var(--muted);
+      font-weight: 700;
+      border: 1px solid var(--border);
+      flex: 0 0 auto;
+    }
+    .text { flex: 1; }
+    .footer {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .ok { color: var(--accent); font-weight: 700; }
+    .hidden {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    @media (min-width: 700px) {
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <header>
+        <div>
+          <h1>Script Reel Instagram (? 30 detik)</h1>
+          <p class="sub">Metode AIDA ? Target 25?40 ? Kalimat singkat, alami</p>
+        </div>
+        <div class="actions">
+          <button id="copyBtn" class="primary">Salin Script</button>
+          <button id="downloadBtn" class="ghost">Unduh .txt</button>
+        </div>
+      </header>
+
+      <div class="grid" id="scriptGrid"></div>
+
+      <div class="footer" id="status">
+        <span>Tip: rekam cepat, nada bersahabat, senyum di akhir.</span>
+      </div>
+
+      <textarea id="scriptRaw" class="hidden" aria-hidden="true"></textarea>
+    </div>
+  </div>
+
+  <script>
+    const blocks = [
+      { tag: 'Attention', lines: [
+        'Umur 25?40?',
+        'Ingin tambah penghasilan dari Instagram?',
+        'Dengar ini.'
+      ]},
+      { tag: 'Interest', lines: [
+        'Tanpa jadi seleb, tanpa iklan mahal.',
+        'Cukup smartphone dan 30 menit per hari.',
+        'Saya tunjukkan langkahnya.'
+      ]},
+      { tag: 'Desire', lines: [
+        'Temukan niche kecil yang Anda kuasai.',
+        'Posting konten solusi, bukan pamer.',
+        'Gunakan format Reel pendek, 7?12 detik.',
+        "Call-to-action jelas: DM kata 'SIAP'.",
+        'Monetisasi: jasa cepat, e-book, atau affiliate.',
+        'Ulangi. Konsisten 30 hari.'
+      ]},
+      { tag: 'Action', lines: [
+        'Mau panduan gratisnya?',
+        "Tulis 'SIAP' di DM sekarang.",
+        'Kita mulai hari ini.'
+      ]}
+    ];
+
+    const grid = document.getElementById('scriptGrid');
+    const raw = document.getElementById('scriptRaw');
+    const statusEl = document.getElementById('status');
+
+    let idx = 1;
+    const allLines = [];
+    blocks.forEach(block => {
+      block.lines.forEach(line => {
+        const row = document.createElement('div');
+        row.className = 'line';
+        row.innerHTML = `
+          <span class="num">${idx}</span>
+          <div class="text"><span class="tag">${block.tag}</span>${line}</div>
+        `;
+        grid.appendChild(row);
+        allLines.push(line);
+        idx++;
+      });
+    });
+
+    const fullText = allLines.join('\n');
+    raw.value = fullText;
+
+    function setStatus(msg, ok=false) {
+      statusEl.innerHTML = ok ? `<span class="ok">${msg}</span>` : msg;
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(fullText);
+        setStatus('Script disalin ke clipboard.', true);
+      } catch (e) {
+        raw.focus();
+        raw.select();
+        const success = document.execCommand && document.execCommand('copy');
+        setStatus(success ? 'Script disalin ke clipboard.' : 'Gagal menyalin. Pilih dan salin manual.');
+      }
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const blob = new Blob([fullText], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'script-reel-instagram-aida.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setStatus('File .txt diunduh.', true);
+    });
+  </script>
+</body>
+</html>
